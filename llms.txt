@@ -1,6 +1,6 @@
 # SooBoo MySQL Client
 
-> SooBoo MySQL Client 是一款简洁实用的桌面 MySQL 数据库管理工具（基于 Electron + React），面向中国开发者，中文界面。SQL 编辑、数据浏览、表结构设计、迁移同步、备份恢复、命令行终端等能力整合在一个轻量、快速的桌面应用中。Windows 版本已开放下载，macOS 与 Linux 版本筹备中。
+> SooBoo MySQL Client 是一款简洁实用的桌面 MySQL 数据库管理工具（基于 Tauri + React），面向中国开发者，中文界面。SQL 编辑、数据浏览、表结构设计、迁移同步、备份恢复、命令行终端等能力整合在一个轻量、快速的桌面应用中。Windows 与 macOS 版本已开放下载，Linux 版本筹备中。
 
 ## 核心功能
 
@@ -20,7 +20,8 @@
 
 - 支持 MySQL 5.7 / 8.0 及以上版本，以及兼容 MySQL 协议的 MariaDB
 - Windows 版本已发布（NSIS 安装包，内置 mysqldump / mysql 二进制）
-- macOS（DMG）与 Linux（AppImage）版本正在筹备中
+- macOS 版本已发布（DMG，Intel / Apple Silicon 双架构；备份/还原需本机安装 mysql-client）
+- Linux（AppImage）版本正在筹备中
 
 ## 收费模式
 

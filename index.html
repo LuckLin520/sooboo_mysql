@@ -132,7 +132,7 @@
                 "name": "SooBoo 支持哪些平台？",
                 "acceptedAnswer": {
                   "@type": "Answer",
-                  "text": "目前 Windows 版本已可下载使用，macOS 与 Linux 版本正在筹备中，敬请期待。"
+                  "text": "Windows 与 macOS 版本已可下载使用，macOS 提供 Intel 与 Apple Silicon 两种 DMG；Linux 版本筹备中，敬请期待。"
                 }
               },
               {
@@ -299,7 +299,7 @@
               </div>
               <div class="stat">
                 <strong class="stat-value">Win / Mac / Linux</strong>
-                <span class="stat-label">三端规划中</span>
+                <span class="stat-label">Win 与 Mac 已上线</span>
               </div>
               <div class="stat">
                 <strong class="stat-value">数据本地存储</strong>
@@ -970,8 +970,8 @@
             <span class="section-eyebrow">立即体验</span>
             <h2 id="download-title" class="section-title">选择你的平台</h2>
             <p class="section-desc">
-              Windows 版本已可下载体验，macOS 与 Linux
-              版本正在筹备中，敬请期待。
+              Windows 与 macOS 版本已可下载体验，Linux
+              版本正在筹备中。
             </p>
           </div>
 
@@ -1001,7 +1001,13 @@
               <span class="download-tag">.exe 安装程序</span>
             </a>
 
-            <div class="download-card reveal download-card-soon" data-os="mac">
+            <a
+              class="download-card reveal"
+              href="https://github.com/LuckLin520/sooboo_mysql/releases"
+              target="_blank"
+              rel="noopener"
+              data-os="mac"
+            >
               <div class="download-icon">
                 <svg
                   width="40"
@@ -1016,9 +1022,9 @@
                 </svg>
               </div>
               <h3>macOS</h3>
-              <p>DMG 分发正在筹备中，敬请期待</p>
-              <span class="download-tag download-tag-soon">敬请期待</span>
-            </div>
+              <p>DMG 安装包，Intel 与 Apple Silicon 双架构</p>
+              <span class="download-tag">.dmg 安装程序</span>
+            </a>
 
             <div
               class="download-card reveal download-card-soon"
@@ -1050,8 +1056,10 @@
 
           <div class="download-note reveal">
             <p>
-              Windows 安装包已上架 Releases，macOS / Linux
-              版本开发中。下载链接指向 GitHub Releases。
+              Windows 与 macOS 安装包已上架 Releases，Linux
+              版本开发中。macOS 的备份/还原功能需本机安装
+              mysql-client（如 brew install mysql-client）。下载链接指向
+              GitHub Releases。
             </p>
           </div>
         </div>
@@ -1068,8 +1076,8 @@
             <details class="faq-item">
               <summary>SooBoo 支持哪些平台？</summary>
               <p>
-                目前 Windows 版本已可下载使用，macOS 与 Linux
-                版本正在筹备中，敬请期待。
+                Windows 与 macOS 版本已可下载使用，macOS 提供 Intel 与
+                Apple Silicon 两种 DMG；Linux 版本筹备中，敬请期待。
               </p>
             </details>
             <!-- <details class="faq-item">

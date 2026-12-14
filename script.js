@@ -186,9 +186,9 @@ document.addEventListener('DOMContentLoaded', () => {
     setTimeout(typeNextChar, 600);
   }
 
-  // OS detection for download emphasis (Windows only for now)
+  // OS detection for download emphasis (Windows / macOS)
   const os = navigator.platform.toLowerCase();
-  const detectedOS = os.includes('win') ? 'win' : null;
+  const detectedOS = os.includes('win') ? 'win' : os.includes('mac') ? 'mac' : null;
 
   if (detectedOS) {
     const cards = document.querySelectorAll('.download-card');
