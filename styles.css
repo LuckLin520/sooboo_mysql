@@ -1028,23 +1028,16 @@ summary:focus-visible {
   transition: all var(--transition-base);
 }
 
-/* 可用平台（Windows / macOS）统一高亮边框，两张卡片边框样式保持一致；
-   筹备中卡片（download-card-soon）保持弱化样式。
-   放在 :hover 规则之前：同优先级下 hover 的阴影/位移动画不被覆盖 */
+/* 可用平台（Windows / macOS）统一高亮边框；筹备中卡片（download-card-soon）保持弱化样式。
+   默认无阴影，hover 才显示阴影；hover 不再改变边框颜色 */
 .download-card:not(.download-card-soon) {
   border-color: var(--color-primary);
-  box-shadow: var(--shadow-glow);
 }
 
 .download-card:hover {
-  border-color: var(--color-primary);
   box-shadow: var(--shadow-lg);
   transform: translateY(-4px);
 }
-
-.download-card[data-os="win"]:hover { border-color: #0078d4; }
-.download-card[data-os="mac"]:hover { border-color: #555; }
-.download-card[data-os="linux"]:hover { border-color: #e95420; }
 
 .download-card-soon {
   cursor: not-allowed;
