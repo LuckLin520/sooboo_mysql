@@ -1028,6 +1028,14 @@ summary:focus-visible {
   transition: all var(--transition-base);
 }
 
+/* 可用平台（Windows / macOS）统一高亮边框，两张卡片边框样式保持一致；
+   筹备中卡片（download-card-soon）保持弱化样式。
+   放在 :hover 规则之前：同优先级下 hover 的阴影/位移动画不被覆盖 */
+.download-card:not(.download-card-soon) {
+  border-color: var(--color-primary);
+  box-shadow: var(--shadow-glow);
+}
+
 .download-card:hover {
   border-color: var(--color-primary);
   box-shadow: var(--shadow-lg);

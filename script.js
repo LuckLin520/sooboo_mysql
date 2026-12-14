@@ -186,19 +186,7 @@ document.addEventListener('DOMContentLoaded', () => {
     setTimeout(typeNextChar, 600);
   }
 
-  // OS detection for download emphasis (Windows / macOS)
-  const os = navigator.platform.toLowerCase();
-  const detectedOS = os.includes('win') ? 'win' : os.includes('mac') ? 'mac' : null;
-
-  if (detectedOS) {
-    const cards = document.querySelectorAll('.download-card');
-    cards.forEach(card => {
-      if (card.dataset.os === detectedOS && !card.classList.contains('download-card-soon')) {
-        card.style.borderColor = 'var(--color-primary)';
-        card.style.boxShadow = 'var(--shadow-glow)';
-      }
-    });
-  }
+  // 下载卡片高亮改由 CSS 统一处理（可用平台一致高亮），不再按访客 OS 单独加描边
 
   // Header shadow on scroll
   const header = document.querySelector('.site-header');
