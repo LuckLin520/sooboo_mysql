@@ -10,6 +10,11 @@
 >
 > **前后端关系**：三个产品共用后端 [zzl-cloud](https://github.com/LuckLin520/zzl-cloud)（Spring Cloud 微服务 + API 网关）。
 > 本仓库是 **SooBoo MySQL Client** 的客户端源码；官网页面（[mysql.sooboo.top](https://mysql.sooboo.top)）位于 `docs/` 目录（GitHub Pages），安装包通过本仓库 GitHub Releases 发布。
+>
+> ### 关于发行包后端与自部署
+>
+> - 当前 GitHub Releases 发布的安装包默认连接维护者的**私有服务器**（`https://api.sooboo.top`），账号登录、云端同步、云端已保存查询与 PRO / VIP 订阅等功能依赖该后端。
+> - 项目现已**全部开源**：后端代码位于 [zzl-cloud](https://github.com/LuckLin520/zzl-cloud)（`service-sooboo` + `service-gateway`）。有条件的可以**自行部署后端**（按 zzl-cloud 的 `.env.example` 与部署脚本部署，再修改客户端 `.env.development` / `.env.production` 中的 `VITE_API_URL` 与 `VITE_SERVER_PUBLIC_KEY` 重新构建）；也可以 **fork 客户端源码**，去除云端同步、账号登录与 VIP / PRO 相关功能，作为纯本地工具使用。
 
 SooBoo MySQL Client — 简洁实用 MySQL 数据库管理工具
 
