@@ -1,0 +1,9 @@
+{
+  "bundle": {
+    "targets": ["app", "dmg"],
+    "resources": [
+      "resources/backend/loader.cjs",
+      "resources/backend/backend.jsc"
+    ]
+  }
+}

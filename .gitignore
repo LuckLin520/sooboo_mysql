@@ -1,0 +1,42 @@
+# Logs
+logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+
+node_modules
+dist
+dist-ssr
+dist-electron
+release
+*.local
+
+# Tauri 构建产物与打包资源（由脚本生成）
+src-tauri/target
+src-tauri/gen
+src-tauri/binaries/
+src-tauri/resources/backend/
+src-tauri/resources/mysql-bin/
+backend/dist/
+
+# Editor directories and files
+.vscode/*
+!.vscode/extensions.json
+.idea
+.DS_Store
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+
+# 助手工作临时目录（构建/传输/调查的 scratch，非项目源码）
+.pi-tmp/
+.claude/
+# 官网独立克隆（官网源码已随仓库放在 docs/ 目录）
+official_web/
+# 更新签名私钥（通过本地 ~/.tauri/ 或 CI Secret 提供，禁止入库）
+src-tauri/signing/*.key*

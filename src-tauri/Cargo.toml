@@ -1,0 +1,55 @@
+[package]
+name = "sooboo-mysql"
+version = "1.4.6"
+description = "SooBoo MySQL Client"
+authors = ["lucklin"]
+edition = "2021"
+default-run = "sooboo-mysql"
+
+[lib]
+name = "sooboo_mysql_lib"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+sha2 = "0.10"
+
+[dependencies]
+# 不启用 "devtools" feature：release 构建里 WebView2 的 DevTools 从创建时即为关闭
+# （wry 在非 debug 构建下默认 devtools=false），F12 / Ctrl+Shift+I 都无从打开
+tauri = { version = "2", features = ["tray-icon", "image-png"] }
+tauri-plugin-shell = "2"
+tauri-plugin-dialog = "2"
+tauri-plugin-notification = "2"
+tauri-plugin-clipboard-manager = "2"
+tauri-plugin-opener = "2"
+tauri-plugin-single-instance = "2"
+tauri-plugin-updater = "2"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+tokio = { version = "1", features = ["sync", "time"] }
+aes-gcm = "0.10"
+base64 = "0.22"
+rand = "0.8"
+sha2 = "0.10"
+
+[target.'cfg(windows)'.dependencies]
+windows = { version = "0.58", features = [
+  "Win32_Foundation",
+  "Win32_Security_Cryptography",
+  # 拦截 DevTools 快捷键时读取 Ctrl/Shift 是否按下
+  "Win32_UI_Input_KeyboardAndMouse",
+] }
+# 与 tauri 内部 wry 使用的版本保持一致，用于 release 下调整 WebView2 设置
+webview2-com = "0.39"
+# 与 webview2-com 内部一致，提供 Interface::cast 以访问 ICoreWebView2Settings3
+windows-core = "0.62"
+
+# 发布构建加固：单编译单元 + 全量 LTO + 去符号 + 缩小体积。
+# 注意：strip 后崩溃栈不可读，排查线上问题需保留同版本 pdb/symbol。
+[profile.release]
+codegen-units = 1
+lto = true
+opt-level = "s"
+panic = "abort"
+strip = true

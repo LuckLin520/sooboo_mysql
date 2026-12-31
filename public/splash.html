@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>SooBoo - Loading</title>
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      
+      html, body {
+        width: 100%;
+        height: 100%;
+        overflow: hidden;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+      }
+      
+      .splash-screen {
+        width: 100%;
+        height: 100%;
+        background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+      }
+      
+      .splash-content {
+        text-align: center;
+        animation: fadeInUp 0.8s ease forwards;
+      }
+      
+      .splash-logo {
+        width: 80px;
+        height: 80px;
+        margin-bottom: 20px;
+        border-radius: 20px;
+        box-shadow: 0 10px 40px rgba(0, 185, 107, 0.4);
+        animation: pulse 2s ease-in-out infinite;
+        object-fit: cover;
+      }
+      
+      .splash-title {
+        font-size: 32px;
+        font-weight: 600;
+        color: #ffffff;
+        margin-bottom: 8px;
+        letter-spacing: 2px;
+      }
+      
+      .splash-subtitle {
+        font-size: 14px;
+        color: rgba(255, 255, 255, 0.7);
+        margin-bottom: 30px;
+      }
+      
+      .splash-loader {
+        width: 50px;
+        height: 50px;
+        border: 3px solid rgba(255, 255, 255, 0.1);
+        border-top-color: #00b96b;
+        border-radius: 50%;
+        animation: spin 1s linear infinite;
+        margin: 0 auto;
+      }
+      
+      .splash-progress {
+        width: 150px;
+        height: 3px;
+        background: rgba(255, 255, 255, 0.1);
+        border-radius: 2px;
+        margin-top: 20px;
+        overflow: hidden;
+      }
+      
+      .splash-progress-bar {
+        height: 100%;
+        background: linear-gradient(90deg, #00b96b, #00d977);
+        border-radius: 2px;
+        animation: progress 2s ease-in-out infinite;
+      }
+      
+      @keyframes fadeInUp {
+        from {
+          opacity: 0;
+          transform: translateY(20px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+      
+      @keyframes pulse {
+        0%, 100% {
+          box-shadow: 0 10px 40px rgba(0, 185, 107, 0.4);
+          transform: scale(1);
+        }
+        50% {
+          box-shadow: 0 15px 50px rgba(0, 185, 107, 0.6);
+          transform: scale(1.05);
+        }
+      }
+      
+      @keyframes spin {
+        to {
+          transform: rotate(360deg);
+        }
+      }
+      
+      @keyframes progress {
+        0% {
+          width: 0%;
+        }
+        50% {
+          width: 70%;
+        }
+        100% {
+          width: 100%;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="splash-screen">
+      <div class="splash-content">
+        <img class="splash-logo" src="logo.png" alt="SooBoo Logo" />
+        <div class="splash-title">SooBoo - MySQL</div>
+        <div class="splash-subtitle">MySQL数据库管理工具</div>
+        <div class="splash-loader"></div>
+        <!-- <div class="splash-progress">
+          <div class="splash-progress-bar"></div>
+        </div> -->
+      </div>
+    </div>
+  </body>
+</html>
