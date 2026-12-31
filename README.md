@@ -129,3 +129,9 @@ npm run release   # 发布到 GitHub Releases（需 GH_TOKEN）
 ***
 
 *SooBoo MySQL Client — 让 MySQL 管理更简单。*
+
+## 开源协议
+
+本项目基于 [MIT License](LICENSE) 开源。
+
+> 注：`resources/mysql-bin/` 下的 MySQL 客户端二进制为第三方组件，遵循其自身的开源协议（GPL），不属于本项目 MIT 授权范围。
